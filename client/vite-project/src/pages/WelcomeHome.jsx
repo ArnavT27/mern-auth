@@ -50,13 +50,40 @@ const WelcomeHome = () => {
 
           {/* Heading */}
           <h1 className="bg-gradient-to-r from-emerald-300 via-teal-200 to-lime-200 bg-clip-text text-4xl md:text-5xl font-extrabold tracking-tight text-transparent">
-            Welcome, {user &&(user.name[0].toUpperCase()+user.name.substring(1))}
+            Welcome, {user?.name ? (user.name[0].toUpperCase()+user.name.substring(1)) : 'User'}
           </h1>
 
           {/* Subheading */}
           <p className="mt-3 text-sm md:text-base text-gray-200/80">
-            You’re all set. Explore the app and enjoy a smooth, secure experience.
+            You're all set. Explore the app and enjoy a smooth, secure experience.
           </p>
+
+          {/* Role Badge */}
+          <div className="mt-4 inline-block">
+            <span className={`px-4 py-2 rounded-full text-sm font-semibold ${
+              user?.role === 'admin' 
+                ? 'bg-green-500/20 text-green-400 border border-green-500/30' 
+                : user?.role === 'moderator'
+                ? 'bg-purple-500/20 text-purple-400 border border-purple-500/30'
+                : 'bg-blue-500/20 text-blue-400 border border-blue-500/30'
+            }`}>
+              {user?.role?.toUpperCase() || 'USER'}
+            </span>
+          </div>
+
+          {/* Admin Dashboard Link */}
+          {user?.role === 'admin' && (
+            <motion.button 
+              onClick={() => navigate('/admin')}
+              whileHover={{scale:1.05}} 
+              transition={{duration:0.3}} 
+              whileTap={{scale:0.95}}
+              className='bg-gradient-to-r from-green-500 to-emerald-600 text-white px-6 py-3 mt-4 rounded-xl font-medium cursor-pointer shadow-lg hover:shadow-green-500/25'
+            >
+              Admin Dashboard
+            </motion.button>
+          )}
+
             <motion.button onClick={handleLogout} whileHover={{scale:1.1}} transition={{duration:0.3}} whileTap={{scale:0.9}} className='bg-gradient-to-br from-green-400 via-emerald-400 to-blue-300 text-white p-[10px] mt-[20px] rounded-2xl font-medium cursor-pointer'>Log out</motion.button>
         
         </div>

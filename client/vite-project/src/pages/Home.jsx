@@ -173,34 +173,8 @@ const Home = () => {
         </div>
       </div>
 
-      {/* Stats Section */}
-      <div className="relative z-10 max-w-7xl mx-auto px-6 py-20">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1.2 }}
-          className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center"
-        >
-          <div className="p-6">
-            <div className="text-3xl font-bold text-green-400 mb-2">10K+</div>
-            <div className="text-gray-400">Active Users</div>
-          </div>
-          <div className="p-6">
-            <div className="text-3xl font-bold text-emerald-400 mb-2">
-              99.9%
-            </div>
-            <div className="text-gray-400">Uptime</div>
-          </div>
-          <div className="p-6">
-            <div className="text-3xl font-bold text-teal-400 mb-2">256-bit</div>
-            <div className="text-gray-400">Encryption</div>
-          </div>
-          <div className="p-6">
-            <div className="text-3xl font-bold text-cyan-400 mb-2">24/7</div>
-            <div className="text-gray-400">Support</div>
-          </div>
-        </motion.div>
-      </div>
+      
+      
 
       {/* CTA Section */}
       <div className="relative z-10 max-w-4xl mx-auto px-6 py-20 text-center">
@@ -238,7 +212,7 @@ const Home = () => {
               </span>
             </div>
             <div className="flex space-x-6 text-gray-400">
-              <span>© 2024 AuthGuard. All rights reserved.</span>
+              <span>© 2026 AuthGuard. All rights reserved.</span>
             </div>
           </div>
         </div>

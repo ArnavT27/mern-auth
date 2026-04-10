@@ -11,6 +11,7 @@ const Home = lazy(() => import('./pages/Home.jsx'));
 const ForgotPasswordPage = lazy(() => import('./pages/ForgotPasswordPage.jsx'));
 const ChangePasswordPage = lazy(() => import('./pages/ChangePasswordPage.jsx'));
 const WelcomeHome = lazy(() => import('./pages/WelcomeHome.jsx'));
+const AdminDashboard = lazy(() => import('./pages/AdminDashboard.jsx'));
 
 
 
@@ -30,6 +31,7 @@ function App() {
           <Route path='/forgot-password' element={<ForgotPasswordPage/>}></Route>
           <Route path='/forgot-password/:token' element={<ChangePasswordPage/>}></Route>
           <Route path='/home' element={<WelcomeHome/>}></Route>
+          <Route path='/admin' element={<AdminDashboard/>}></Route>
         </Routes>
       </Suspense>
     </div>
