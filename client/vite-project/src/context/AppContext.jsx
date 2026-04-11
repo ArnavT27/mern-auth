@@ -1,6 +1,5 @@
 import React, { createContext, useState, useEffect } from 'react';
 import axios from 'axios';
-import { getCookie } from '../utils/cookies';
 const AppContext = createContext();
 
 
@@ -20,13 +19,9 @@ export const AppProvider = ({ children }) => {
   const checkAuthStatus = async () => {
     try {
       setIsLoading(true);
-      const tokenCookie=getCookie("token");
-      if (!tokenCookie) {
-        setIsAuthenticated(false);
-        setUser(null);
-        return;
-      }
-
+      // With httpOnly cookies, we don't check the cookie on client side
+      // Instead, we directly call the backend which will read the httpOnly cookie
+      
       // Verify token with server
       const response = await axios.get('http://127.0.0.1:8000/api/auth/check-auth', {
         withCredentials: true
@@ -85,12 +80,6 @@ export const AppProvider = ({ children }) => {
     clearError,
     getUser,
     isUserVerified,
-    
-    // Utility functions
-    hasToken: () => {
-      const cookies = document.cookie.split(';');
-      return cookies.some(cookie => cookie.trim().startsWith('token='));
-    }
   };
 
   return (

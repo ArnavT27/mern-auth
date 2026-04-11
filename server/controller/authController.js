@@ -11,9 +11,9 @@ const generateTokenAndSetCookie = (res, id) => {
     })
     res.cookie("token", token, {
         maxAge: 90 * 24 * 60 * 60 * 1000,
+        httpOnly: true,
         secure: process.env.NODE_ENV === 'production',
         sameSite: "strict",
-        // httpOnly:true,
     })
     return token;
 }

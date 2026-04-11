@@ -170,7 +170,9 @@ Base URL: `http://127.0.0.1:8000/api/auth`
 
 ### Security Notes
 
-- Consider enabling `httpOnly` for the JWT cookie in production (currently commented) and using `secure: true` behind HTTPS
-- Update CORS and cookie `sameSite` settings as appropriate for your deployment
+- JWT cookies are now configured with `httpOnly: true` to prevent XSS attacks
+- Cookies use `secure: true` in production (HTTPS only)
+- `sameSite: "strict"` prevents CSRF attacks
+- Update CORS settings as appropriate for your deployment
 
 ---
