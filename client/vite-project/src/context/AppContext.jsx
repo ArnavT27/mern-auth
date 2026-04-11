@@ -27,6 +27,8 @@ export const AppProvider = ({ children }) => {
         withCredentials: true
       });
 
+      console.log('Auth check response:', response.data);
+
       if (response.data.status === 'success') {
         setUser(response.data.user);
         setIsAuthenticated(true);
@@ -35,7 +37,7 @@ export const AppProvider = ({ children }) => {
         setUser(null);
       }
     } catch (err) {
-      console.error('Auth check failed:', err);
+      console.error('Auth check failed:', err.response?.data || err.message);
       setIsAuthenticated(false);
       setUser(null);
     } finally {

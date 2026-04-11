@@ -14,11 +14,27 @@ mongoose.connect(DB).then(() => {
     console.log(err);
     process.exit(1)
 })
-const allowedOrigins = ['http://127.0.0.1:5173', 'http://localhost:5173'];
+const allowedOrigins = ['http://127.0.0.1:5173', 'http://localhost:5173', 'http://127.0.0.1:5174', 'http://localhost:5174'];
 const app = express();
-app.use(cors({ origin: allowedOrigins, credentials: true }))
-app.use(express.json());
+
+// Cookie parser MUST come before routes
 app.use(cookieParser());
+
+app.use(cors({
+    origin: function (origin, callback) {
+        console.log('Request from origin:', origin);
+        // Allow requests with no origin (like mobile apps or curl requests)
+        if (!origin) return callback(null, true);
+        if (allowedOrigins.indexOf(origin) === -1) {
+            console.log('CORS blocked:', origin);
+            return callback(new Error('CORS policy violation'), false);
+        }
+        return callback(null, true);
+    },
+    credentials: true
+}))
+
+app.use(express.json());
 app.get("/", (req, res) => {
     res.send("Hello World");
 })

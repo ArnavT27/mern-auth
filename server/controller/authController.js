@@ -9,12 +9,16 @@ const generateTokenAndSetCookie = (res, id) => {
     const token = jwt.sign({ id }, process.env.JWT_SECRET_KEY, {
         expiresIn: process.env.JWT_EXPIRE_IN,
     })
+    console.log('Setting cookie with token for user:', id);
+    console.log('NODE_ENV:', process.env.NODE_ENV);
     res.cookie("token", token, {
         maxAge: 90 * 24 * 60 * 60 * 1000,
         httpOnly: true,
-        secure: process.env.NODE_ENV === 'production',
-        sameSite: "strict",
+        secure: false, // Set to false for development
+        sameSite: "lax",
+        path: '/',
     })
+    console.log('Cookie set successfully');
     return token;
 }
 
@@ -36,6 +40,9 @@ exports.login = async (req, res) => {
         generateTokenAndSetCookie(res, user._id);
         user.lastLogin = Date.now();
         await user.save({ validateBeforeSave: false });
+
+        console.log('Login successful, sending response with Set-Cookie header');
+
         res.status(200).json({
             status: 'success',
             message: 'Logged in successfully',
@@ -201,6 +208,8 @@ exports.resetPassword = async (req, res) => {
 
 exports.verifyToken = async (req, res, next) => {
     const token = req.cookies.token;
+    console.log('Cookies received:', req.cookies);
+    console.log('Token:', token);
     try {
         if (!token) {
             throw new Error("Unauthorised-No token provided");
@@ -209,16 +218,17 @@ exports.verifyToken = async (req, res, next) => {
         if (!decoded) {
             throw new Error("Unauthorised-Invalid token");
         }
-        // console.log(decoded)
+        console.log('Token verified, userId:', decoded.id);
         req.userId = decoded.id;
+        next();
     }
     catch (err) {
-        res.status(401).json({
+        console.error('Token verification error:', err.message);
+        return res.status(401).json({
             status: 'fail',
             message: err.message,
         })
     }
-    next();
 }
 exports.checkAuth = async (req, res) => {
     try {
